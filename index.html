@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    font-family:Consolas, monospace;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+}
+
+.terminal{
+    position:absolute;
+    top:30px;
+    left:30px;
+    color:#00ff00;
+    z-index:2;
+    text-shadow:0 0 5px #00ff00;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.cursor{
+    display:inline-block;
+    width:10px;
+    background:#00ff00;
+    animation:piscar .8s infinite;
+}
+
+@keyframes piscar{
+    50%{
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="terminal">
+    <h1>> Sistema iniciado...</h1>
+    <p>> Aguardando comandos<span class="cursor">&nbsp;</span></p>
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letras =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-=/<>";
+
+const fonte = 16;
+const colunas = canvas.width / fonte;
+
+const gotas = [];
+
+for(let x=0;x<colunas;x++){
+    gotas[x]=1;
+}
+
+function desenhar(){
+
+    ctx.fillStyle="rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ff00";
+    ctx.font=fonte+"px monospace";
+
+    for(let i=0;i<gotas.length;i++){
+
+        const texto=letras[Math.floor(Math.random()*letras.length)];
+
+        ctx.fillText(texto,i*fonte,gotas[i]*fonte);
+
+        if(gotas[i]*fonte>canvas.height && Math.random()>0.975){
+            gotas[i]=0;
+        }
+
+        gotas[i]++;
+    }
+}
+
+setInterval(desenhar,35);
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
